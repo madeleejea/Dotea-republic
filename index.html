@@ -1,264 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>도태인민공화국 국가포털</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#29285f">
+<title>도태인민공화국 | 국가포털</title>
 <style>
-:root{
-  --navy:#29285f; --navy2:#37336e; --ink:#27264e; --lav:#eeebf6;
-  --paper:#f8f7fb; --line:#d8d2e6; --gold:#e9bb2e; --muted:#6f6b83;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(135deg,#e9e5f1,#f8f7fb 48%,#e7e2f0);color:var(--ink);
- font-family:"Noto Serif KR","Batang",serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{background:rgba(35,33,79,.97);color:#fff;border-bottom:1px solid rgba(255,255,255,.22)}
-.header{max-width:1440px;margin:auto;min-height:94px;padding:13px 24px;display:flex;align-items:center;gap:22px}
-.brand{display:flex;align-items:center;gap:14px;min-width:310px;color:#fff;text-decoration:none}
-.brand img{width:86px;height:52px;object-fit:cover;border:1px solid rgba(255,255,255,.25)}
-.brand strong{font-size:25px;letter-spacing:.02em;font-weight:600;display:block}
-.brand small{font-size:13px;letter-spacing:.18em;opacity:.8}
-nav{display:flex;align-items:center;gap:clamp(10px,1.7vw,25px);flex:1;justify-content:center}
-nav a{color:#f4f1fb;text-decoration:none;font-size:14px;white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--gold)}
-.search{display:flex;border:1px solid #8984a7;border-radius:30px;padding:7px 12px;min-width:190px}
-.search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:13px}
-.search input::placeholder{color:#c6c1d7}
-.search button{background:none;border:0;color:#fff}
-main{max-width:1440px;margin:18px auto;padding:0 22px}
-.top-layout{display:grid;grid-template-columns:190px minmax(0,1fr) 285px 175px;gap:12px}
-.panel{background:rgba(255,255,255,.83);border:1px solid var(--line);box-shadow:0 4px 14px #30275a12;border-radius:5px}
-.services{background:linear-gradient(160deg,#37336e,#25244f);color:#fff;padding:16px 14px}
-h2.panel-title{font-size:17px;margin:0 0 13px;font-weight:600}
-.service-list{display:grid;gap:5px}
-.service-list button{background:transparent;border:0;color:#f5f2fb;text-align:left;padding:10px 8px;border-radius:4px;font-size:14px}
-.service-list button:hover{background:#ffffff20}
-.service-list span{display:inline-block;width:25px;font-family:Arial;font-size:17px}
-.hero{position:relative;min-height:300px;overflow:hidden;background:var(--navy);color:white}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:center;padding:clamp(22px,4vw,58px);background-size:cover;background-position:center}
-.slide.active{opacity:1}
-.slide:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,29,74,.88),rgba(31,29,74,.42) 65%,rgba(31,29,74,.25))}
-.slide-content{position:relative;z-index:1;max-width:520px;text-shadow:0 2px 8px #17163b66}
-.slide h1{font-size:clamp(27px,3vw,43px);line-height:1.35;margin:0 0 12px;font-weight:600}
-.slide p{font-size:15px;margin:0;line-height:1.8}
-.slide .eyebrow{font-size:12px;letter-spacing:.2em;color:#f2d77d;margin-bottom:13px}
-.slide.flag-slide{background-size:cover;background-position:center}
-.slide.flag-slide:before{background:linear-gradient(90deg,rgba(33,31,79,.83),rgba(33,31,79,.25))}
-.slide.emblem-slide{background-image:linear-gradient(110deg,#29285f,#77709b)}
-.slide.emblem-slide:after{content:"淘";position:absolute;right:9%;font-size:190px;color:#ffffff18}
-.slide-controls{position:absolute;z-index:3;bottom:13px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between}
-.slide-controls button{background:#201e4d99;border:1px solid #ffffff66;color:#fff;border-radius:50%;width:34px;height:34px}
-.dots{display:flex;gap:7px}
-.dots button{width:8px;height:8px;padding:0;border:0;background:#ffffff77;border-radius:50%}
-.dots button.active{background:#fff;width:22px;border-radius:8px}
-.news{padding:16px 16px 10px}
-.news-head{display:flex;justify-content:space-between;align-items:center}
-.news-head a{color:var(--muted);font-size:12px;text-decoration:none}
-.news-list{list-style:none;margin:8px 0 0;padding:0}
-.news-list li{border-top:1px solid #e8e4ef;padding:11px 0;font-size:12px;line-height:1.5;display:flex;gap:8px;justify-content:space-between}
-.news-list li:first-child{border-top:0}
-.news-list time{white-space:nowrap;color:#827d96;font-size:10px}
-.index-card{background:linear-gradient(160deg,#302d66,#211f4c);color:#fff;padding:16px;text-align:center}
-.index-card h2{font-size:15px;text-align:left;margin:0}
-.gauge{width:112px;height:112px;border-radius:50%;margin:18px auto 10px;display:grid;place-items:center;
- background:conic-gradient(#c8b4e9 0 72.4%,#5b5683 72.4% 100%);position:relative}
-.gauge:before{content:"";position:absolute;inset:11px;border-radius:50%;background:#302d66}
-.gauge strong{position:relative;font:600 22px Arial}
-.index-card small{color:#d8d1e9}
-.index-card p{font-size:12px;line-height:1.7;border-top:1px solid #ffffff2c;padding-top:13px;margin:15px 0 0}
-.notice{margin-top:12px;background:#302d62;color:#fff;border-radius:4px;padding:11px 16px;display:flex;gap:14px;align-items:center;font-size:13px}
-.notice strong{white-space:nowrap}.notice span{flex:1}
-.section{margin-top:18px}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:10px}
-.section-head h2{font-size:21px;margin:0;color:#292751}
-.section-head p{margin:0;color:var(--muted);font-size:12px}
-.agency-wrap{display:grid;grid-template-columns:235px 1fr;gap:0;border:1px solid #c9c3d8;background:#f8f7fb}
-.agency-intro{padding:24px 20px;background:linear-gradient(160deg,#f0edf7,#e5e1ef);border-right:1px solid #c9c3d8;display:flex;flex-direction:column;justify-content:center}
-.big-seal{width:100px;height:100px;margin:0 auto 14px;border:3px double #393663;border-radius:50%;display:grid;place-items:center;color:#393663;font-size:53px;position:relative}
-.big-seal:before{content:"★";position:absolute;top:-16px;font-size:19px;background:#f0edf7;padding:0 8px}
-.agency-intro h3{text-align:center;font-size:19px;line-height:1.5;margin:0}
-.agency-intro p{text-align:center;color:#77718b;font:11px Arial;margin:7px 0 0}
-.agency-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.agency-card{min-height:145px;border:0;border-right:1px solid #d8d3e2;border-bottom:1px solid #d8d3e2;background:transparent;color:var(--ink);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
-.agency-card:hover{background:#ebe7f3}
-.agency-card img{width:80px;height:74px;object-fit:contain;mix-blend-mode:multiply}
-.agency-card strong{font-size:13px}
-.agency-card small{font-size:10px;color:#77718b}
-.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
-.info-panel{padding:18px}
-.info-panel h3{margin:0 0 12px;font-size:17px}
-.info-panel p{font-size:13px;line-height:1.8;margin:0;color:#55516c}
-.info-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
-.info-links a{padding:12px 10px;background:#efedf5;border:1px solid #ded9e9;text-decoration:none;color:#37335f;font-size:12px;text-align:center}
-.audio-panel{display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,#302d66,#4a467b);color:#fff;padding:17px;border-radius:5px}
-.audio-icon{font-size:28px}
-.audio-panel strong{display:block;font-size:15px;margin-bottom:4px}
-.audio-panel small{color:#d9d3eb;font-size:11px}
-.audio-panel button{margin-left:auto;border:1px solid #ffffff88;background:#ffffff18;color:#fff;border-radius:22px;padding:10px 17px;white-space:nowrap}
-footer{margin-top:22px;background:#262451;color:#e9e6f2;padding:23px;text-align:center;font-size:12px;line-height:1.8}
-footer img{width:150px;height:60px;object-fit:cover;display:block;margin:0 auto 10px;border:1px solid #ffffff55}
-.modal{position:fixed;inset:0;background:#151432aa;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
-.modal.open{display:flex}
-.modal-box{background:#faf9fc;border:1px solid #cfc9dc;border-radius:7px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px #11112b55}
-.modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.modal-top h2{font-size:21px;margin:0}
-.modal-close{border:0;background:#e9e6f0;border-radius:50%;width:32px;height:32px;font-size:20px}
-.modal-box p{font-size:14px;line-height:1.9;color:#55516c}
-.modal-kicker{font-size:11px;letter-spacing:.15em;color:#8b83a5;margin:15px 0 4px}
-@media(max-width:1100px){.top-layout{grid-template-columns:170px minmax(0,1fr) 250px}.index-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-around}.index-card h2{min-width:130px}.gauge{margin:0}.index-card p{border:0;margin:0;max-width:220px}}
-@media(max-width:780px){.header{flex-wrap:wrap;gap:10px}.brand{min-width:0;flex:1}.brand img{width:70px;height:43px}.brand strong{font-size:19px}nav{order:3;overflow-x:auto;justify-content:flex-start;width:100%;padding:4px 0}.search{min-width:130px;width:40%}.top-layout{grid-template-columns:1fr 1fr}.services{grid-column:1}.hero{grid-column:1/-1;grid-row:1;min-height:260px}.news{grid-column:2;grid-row:2}.index-card{grid-column:1/-1}.agency-wrap{grid-template-columns:1fr}.agency-intro{border-right:0;border-bottom:1px solid #c9c3d8}.agency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
-@media(max-width:480px){main{padding:0 10px}.top-layout{grid-template-columns:1fr}.hero,.services,.news,.index-card{grid-column:1;grid-row:auto}.hero{grid-row:1;min-height:250px}.services{grid-row:2}.news{grid-row:3}.service-list{grid-template-columns:repeat(2,1fr)}.index-card{grid-row:4}.agency-card{min-height:125px}.agency-card img{width:70px;height:62px}.info-links{grid-template-columns:1fr 1fr}.notice{font-size:11px}}
+:root{--navy:#29285f;--navy2:#38366f;--ink:#242344;--muted:#696783;--paper:#f4f1fa;--line:#d9d4e7;--gold:#e9b927;--lav:#e9e3f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(135deg,#eeebf5,#f8f7fb 55%,#e9e4f1);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{background:rgba(37,35,83,.97);color:#fff;border-bottom:1px solid rgba(255,255,255,.22);position:sticky;top:0;z-index:20;box-shadow:0 5px 22px #17153838}
+.top-inner{max-width:1420px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:20px;min-height:88px}
+.brand{display:flex;align-items:center;gap:13px;min-width:250px}.brand img{width:62px;height:62px;object-fit:cover;border-radius:50%;border:1px solid #ffffff70;background:#fff}.brand strong{font-family:serif;font-size:25px;letter-spacing:.02em;display:block}.brand small{font-family:serif;opacity:.78;letter-spacing:.16em;font-size:12px}
+nav{display:flex;gap:clamp(9px,1.6vw,24px);align-items:center;flex:1;justify-content:center}nav a{font-size:14px;color:#f2efff;white-space:nowrap;padding:9px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--gold)}
+.search{display:flex;border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;min-width:190px;background:#ffffff0b}.search input{width:100%;background:none;border:0;outline:0;color:white;min-width:0}.search input::placeholder{color:#d4d0e2}.search button{border:0;background:none;color:white}
+main{max-width:1420px;margin:0 auto;padding:20px 22px 60px}
+.hero-grid{display:grid;grid-template-columns:185px minmax(0,1fr) 280px 185px;gap:12px;align-items:stretch}
+.panel{background:rgba(255,255,255,.84);border:1px solid #d8d2e5;border-radius:7px;box-shadow:0 8px 22px #27234a12;overflow:hidden}
+.quick{background:linear-gradient(160deg,#302e68,#222047);color:#fff;padding:17px 15px}.quick h3{margin:0 0 13px;font-size:17px;font-weight:650}.quick a{display:flex;align-items:center;gap:10px;padding:9px 3px;color:#f0edf8;font-size:14px;border-bottom:1px solid #ffffff16}.quick a:last-child{border:0}.quick a:hover{color:#ffdc70}
+.slideshow{height:310px;position:relative;color:#fff;overflow:hidden;background:#28265c}.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;display:flex;align-items:center;padding:clamp(20px,4vw,55px)}.slide.active{opacity:1}.slide:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#201e51e8 0%,#28265c99 53%,#28265c30 100%)}.slide-content{position:relative;z-index:1;max-width:570px;text-shadow:0 2px 10px #1118}.slide h1{font-family:serif;font-size:clamp(27px,3vw,43px);line-height:1.32;margin:0 0 13px;font-weight:600;letter-spacing:.02em}.slide p{margin:0;font-size:15px;color:#f3efff}.slide .eyebrow{font-size:11px;letter-spacing:.22em;color:#f5d46d;margin-bottom:12px}
+.slide:nth-child(2){background-image:linear-gradient(90deg,#29265e99,#29265e44),url('assets/government-building.jpg')}.slide:nth-child(3){background-image:linear-gradient(90deg,#29265eaa,#29265e55),url('assets/national-flag.jpg');background-position:center 46%}.slide:nth-child(4){background-image:linear-gradient(90deg,#29265eaa,#29265e55),url('assets/government-emblems-source.jpg');background-position:center 62%}
+.slide:nth-child(1){background-image:linear-gradient(90deg,#29265e99,#29265e44),url('assets/government-building.jpg')}
+.slide-controls{position:absolute;z-index:3;bottom:14px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between}.slide-controls button{border:1px solid #ffffff66;background:#17153d88;color:white;border-radius:50%;width:34px;height:34px;font-size:20px}.dots{display:flex;gap:7px}.dots button{width:8px;height:8px;padding:0;border:0;background:#ffffff77}.dots button.on{background:#fff;transform:scale(1.3)}
+.news{padding:16px 18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.section-head h3{font-size:17px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.news-item{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e8e4ef;font-size:12px;line-height:1.45}.news-item:last-child{border:0}.news-item b{font-weight:600;flex:1}.news-item time{font-size:10px;color:#85819b;white-space:nowrap}
+.index-panel{background:linear-gradient(155deg,#302d69,#211f4c);color:#fff;padding:16px 13px;text-align:center}.index-panel h3{font-size:15px;margin:0 0 10px;text-align:left}.gauge{width:112px;height:112px;border-radius:50%;margin:8px auto 10px;display:grid;place-items:center;background:conic-gradient(#d3b5fa 0 72.4%,#ffffff24 72.4% 100%);position:relative}.gauge:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#29275f}.gauge strong{position:relative;font-size:21px}.index-panel p{font-size:12px;color:#e6e0f2;line-height:1.6;margin:9px 0 0}
+.notice{margin:13px 0 20px;background:#302d65;color:white;border-radius:6px;display:flex;align-items:center;gap:13px;padding:11px 17px;font-size:13px}.notice strong{white-space:nowrap}.notice span{flex:1}.notice small{opacity:.8}
+.section{margin-top:23px}.section-title{display:flex;align-items:end;justify-content:space-between;border-bottom:2px solid var(--navy);padding:0 2px 10px;margin-bottom:14px}.section-title h2{font-family:serif;margin:0;font-size:23px;color:#292752}.section-title p{margin:0;color:#77728e;font-size:12px}
+.nationality{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:8px}.flagbox{background:#f7f5fa;border:1px solid var(--line);border-radius:6px;padding:13px;display:flex;flex-direction:column;justify-content:center;gap:9px}.flagbox img{width:100%;height:auto;display:block;border:1px solid #ddd}.flagbox strong{text-align:center;font-family:serif;font-size:16px}.flagbox small{text-align:center;color:var(--muted)}.national-copy h3{font-family:serif;font-size:23px;margin:4px 0 8px}.national-copy p{line-height:1.8;font-size:14px;color:#56536f;margin:0 0 12px}.mottos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.motto{padding:12px;background:#f2eff8;border-left:3px solid var(--gold);font-family:serif;font-size:14px}
+.org-intro{display:grid;grid-template-columns:250px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:13px}.org-intro img{width:100%;height:100%;max-height:210px;object-fit:contain;background:#f4f1f8;border:1px solid #e1dceb}.org-intro h3{margin:5px 0 8px;font-family:serif;font-size:20px}.org-intro p{font-size:13px;color:#5f5b76;line-height:1.7;margin:0}
+.cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.agency{border:1px solid #d9d4e5;border-radius:6px;background:linear-gradient(#fff,#f7f5fa);padding:12px 7px 10px;text-align:center;color:#29264e;min-width:0;transition:.18s}.agency:hover{transform:translateY(-3px);box-shadow:0 8px 16px #29265e20;border-color:#9890bd}.agency img{width:76px;height:62px;object-fit:contain;display:block;margin:0 auto 6px;mix-blend-mode:multiply}.agency b{display:block;font-size:12px;line-height:1.4}.agency small{display:block;color:#817c95;font-size:10px;margin-top:4px}
+.other-agencies{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}.other-agencies .agency img{height:55px}
+footer{background:#24224f;color:#e6e2f2;padding:26px 22px;margin-top:40px}.footer-inner{max-width:1420px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-inner strong{font-family:serif;font-size:18px}.footer-inner p{font-size:11px;color:#bdb8d2;line-height:1.7;margin:5px 0 0}
+.audio-bar{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:13px 16px}.audio-button{background:var(--navy);color:#fff;border:0;border-radius:30px;padding:10px 18px;font-weight:650}.audio-button:hover{background:#45417e}.audio-meta{flex:1;min-width:0}.audio-meta b{display:block;font-size:14px}.audio-meta small{color:var(--muted);font-size:11px}.audio-status{font-size:11px;color:#696580}
+.modal{position:fixed;inset:0;background:#14132bb8;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.show{display:flex}.modal-box{width:min(520px,100%);background:#faf9fc;border-radius:10px;overflow:hidden;box-shadow:0 20px 70px #0005}.modal-head{background:var(--navy);color:white;padding:16px 19px;display:flex;align-items:center;gap:12px}.modal-head img{width:56px;height:48px;object-fit:contain;background:#fff;border-radius:4px;padding:3px}.modal-head div{flex:1}.modal-head h3{margin:0;font-family:serif;font-size:19px}.modal-head small{opacity:.75}.close{background:none;border:0;color:#fff;font-size:25px}.modal-body{padding:20px}.modal-body p{line-height:1.8;margin:0 0 12px;font-size:14px}.modal-body .authority{background:#eeebf5;border-left:3px solid var(--gold);padding:12px;font-size:13px;line-height:1.65}.modal-foot{padding:0 20px 18px;text-align:right}.modal-foot button{background:#e8e4f0;border:0;padding:8px 15px;border-radius:5px;color:#29264e}
+@media(max-width:1100px){.hero-grid{grid-template-columns:165px minmax(0,1fr) 250px}.index-panel{display:none}.cards,.other-agencies{grid-template-columns:repeat(4,minmax(0,1fr))}.top-inner{flex-wrap:wrap}.brand{min-width:210px}nav{order:3;flex-basis:100%;justify-content:flex-start;overflow:auto}.search{margin-left:auto}}
+@media(max-width:700px){.top-inner{padding:10px 13px;gap:10px}.brand img{width:48px;height:48px}.brand strong{font-size:19px}.brand small{font-size:9px}.search{min-width:120px;max-width:160px}nav{gap:16px}nav a{font-size:12px}main{padding:12px 12px 40px}.hero-grid{grid-template-columns:1fr}.quick{display:none}.slideshow{height:260px}.news{display:none}.notice{font-size:11px;padding:10px}.nationality{grid-template-columns:1fr}.flagbox{max-width:330px;margin:auto}.mottos{grid-template-columns:1fr}.org-intro{grid-template-columns:1fr}.org-intro img{max-height:180px}.cards,.other-agencies{grid-template-columns:repeat(2,minmax(0,1fr))}.agency img{width:68px;height:56px}.section-title h2{font-size:20px}.section-title p{font-size:10px}.footer-inner{display:block}.audio-bar{flex-wrap:wrap}.audio-meta{min-width:55%}.audio-status{width:100%}}
 </style>
 </head>
 <body>
-<div class="topbar">
- <header class="header">
+<header class="top">
+ <div class="top-inner">
   <a class="brand" href="#home">
-   <img src="assets/national-flag.jpg" alt="도태인민공화국 국기">
+   <img src="assets/national-seal.png" alt="도태인민공화국 국장">
    <span><strong>도태인민공화국</strong><small>淘汰人民共和國</small></span>
   </a>
   <nav aria-label="주요 메뉴">
-   <a href="#about">국가소개</a><a href="#policy">정책정보</a><a href="#government">정부조직</a>
-   <a href="#economy">경제·산업</a><a href="#welfare">사회복지</a><a href="#culture">문화·관광</a>
-   <a href="#statistics">통계</a><a href="#news">뉴스룸</a>
+   <a href="#nation">국가소개</a><a href="#policy">정책정보</a><a href="#government">정부조직</a><a href="#economy">경제·산업</a><a href="#welfare">사회복지</a><a href="#culture">문화·관광</a><a href="#statistics">통계</a><a href="#news">뉴스룸</a>
   </nav>
-  <form class="search" id="searchForm"><input id="searchInput" placeholder="검색어를 입력하십시오..." aria-label="검색어"><button aria-label="검색">⌕</button></form>
- </header>
-</div>
-<main id="home">
- <div class="top-layout">
-  <aside class="services panel">
-   <h2 class="panel-title">주요 서비스</h2>
-   <div class="service-list">
-    <button data-info="민원 신청"><span>▣</span>민원 신청</button>
-    <button data-info="세금 납부"><span>₩</span>세금 납부</button>
-    <button data-info="복지 서비스"><span>♙</span>복지 서비스</button>
-    <button data-info="교육 안내"><span>▱</span>교육 안내</button>
-    <button data-info="생활 정보"><span>⌂</span>생활 정보</button>
-    <button data-info="도태백서 열람"><span>▤</span>도태백서 열람</button>
-   </div>
-  </aside>
-  <section class="hero panel" aria-label="국가 주요 소식">
-   <div class="slide active" style="background-image:url('assets/government-building.jpg')">
-    <div class="slide-content"><div class="eyebrow">OFFICIAL PORTAL · 도태인민공화국</div><h1>연애는 사치요,<br>도태는 국시다.</h1><p>도태인민공화국 국가포털에 오신 것을 환영합니다.<br>도태인민의 권익과 평안을 위하여.</p></div>
-   </div>
-   <div class="slide flag-slide" style="background-image:url('assets/national-flag.jpg')">
-    <div class="slide-content"><div class="eyebrow">NATIONAL SYMBOL · 국가상징</div><h1>우리의 도태는<br>패배가 아니로다.</h1><p>우리는 스스로의 역사를 선택하였노라.</p></div>
-   </div>
-   <div class="slide emblem-slide">
-    <div class="slide-content"><div class="eyebrow">STATE INSTITUTIONS · 국가기관</div><h1>국가의 질서와<br>인민의 권익을 위하여.</h1><p>국가기관의 권한과 책무를 확인하십시오.</p></div>
-   </div>
-   <div class="slide-controls"><button id="prevSlide" aria-label="이전">‹</button><div class="dots" id="slideDots"><button class="active" aria-label="1번 슬라이드"></button><button aria-label="2번 슬라이드"></button><button aria-label="3번 슬라이드"></button></div><button id="nextSlide" aria-label="다음">›</button></div>
-  </section>
-  <section class="news panel" id="news">
-   <div class="news-head"><h2 class="panel-title">최신 뉴스</h2><a href="#news-list">더보기 ›</a></div>
-   <ul class="news-list" id="news-list">
-    <li><span>제1회 국가 독신절 기념행사 개최</span><time>12.20</time></li>
-    <li><span>도태경제 중장기 발전계획 공고</span><time>12.18</time></li>
-    <li><span>청년 도태인민 권익 지원 대책 발표</span><time>12.16</time></li>
-    <li><span>도태문화제 겨울 특별전 개막</span><time>12.14</time></li>
-    <li><span>국가통계청 제1차 도태백서 발간</span><time>12.12</time></li>
-   </ul>
-  </section>
-  <aside class="index-card panel" id="statistics">
-   <h2>오늘의 도태지수</h2><div class="gauge"><strong>72.4%</strong></div><small>보통　▲ 0.3</small>
-   <p>도태인민의 단결이<br>더욱 빛나고 있습니다.</p>
-  </aside>
+  <form class="search" id="searchForm"><input id="searchInput" placeholder="검색어를 입력하세요..." aria-label="검색어"><button aria-label="검색">⌕</button></form>
  </div>
- <div class="notice"><strong>◖ 공지 ◗</strong><span>제1회 국가 독신절 및 도태문화제 개최 안내</span><a href="#culture" style="color:#fff;text-decoration:none">더보기 ›</a></div>
+</header>
+<main id="home">
+ <div class="hero-grid">
+  <aside class="panel quick">
+   <h3>주요 서비스</h3>
+   <a href="#government">▣　국가기관 안내</a><a href="#anthem">♫　국가 듣기</a><a href="#statistics">◉　도태지수 통계</a><a href="#policy">▤　정책 자료실</a><a href="#culture">⌂　국가 문화</a><a href="#news">▧　도태백서 열람</a>
+  </aside>
+  <section class="panel slideshow" aria-label="국가 홍보 배너">
+   <article class="slide active"><div class="slide-content"><div class="eyebrow">淘汰人民共和國 · OFFICIAL PORTAL</div><h1>연애는 사치요,<br>도태는 국시다.</h1><p>도태인민공화국에 오신 것을 환영합니다.</p></div></article>
+   <article class="slide"><div class="slide-content"><div class="eyebrow">THE REPUBLIC AND ITS PEOPLE</div><h1>우리는 스스로의<br>역사를 선택하였노라.</h1><p>도태인민의 권익과 존엄을 위한 국가 포털입니다.</p></div></article>
+   <article class="slide"><div class="slide-content"><div class="eyebrow">NATIONAL FLAG</div><h1>도태는 영원하다.</h1><p>소외되었으나 존재하기를 포기하지 아니하였다.</p></div></article>
+   <article class="slide"><div class="slide-content"><div class="eyebrow">GOVERNMENT DIRECTORY</div><h1>국가의 모든 기관을<br>한곳에서 확인하십시오.</h1><p>국가기관의 권한과 행정 정보를 안내합니다.</p></div></article>
+   <div class="slide-controls"><button id="prevSlide" aria-label="이전 배너">‹</button><div class="dots" id="dots"><button class="on" aria-label="1번 배너"></button><button aria-label="2번 배너"></button><button aria-label="3번 배너"></button><button aria-label="4번 배너"></button></div><button id="nextSlide" aria-label="다음 배너">›</button></div>
+  </section>
+  <section class="panel news" id="news"><div class="section-head"><h3>최신 뉴스</h3><span>NEWSROOM　›</span></div>
+   <div class="news-item"><b>도태인민공화국, 국가언어 규범 제1차 개정안 공표</b><time>12.20</time></div>
+   <div class="news-item"><b>국가도태감찰원, 공공기관 운영 실태 점검</b><time>12.18</time></div>
+   <div class="news-item"><b>도태경제 중장기 발전계획 논의</b><time>12.16</time></div>
+   <div class="news-item"><b>제1회 독신절 국가기념행사 준비위원회 출범</b><time>12.12</time></div>
+   <div class="news-item"><b>도태문화제, ‘솔로의 시대’ 특별전 개최</b><time>12.08</time></div>
+  </section>
+  <aside class="panel index-panel" id="statistics"><h3>오늘의 도태지수</h3><div class="gauge"><strong>72.4%</strong></div><b>보통　▲ 0.3</b><p>도태인민의 단결이<br>더욱 빛나고 있습니다.</p></aside>
+ </div>
+ <div class="notice"><strong>◖ 공지사항</strong><span>제1차 국가언어 규범 및 국가포털 운영 안내</span><small>더보기　›</small></div>
+
+ <section class="section" id="nation">
+  <div class="section-title"><h2>국가소개</h2><p>도태인민공화국 · NATIONAL PROFILE</p></div>
+  <div class="nationality">
+   <div class="flagbox"><img src="assets/national-flag.jpg" alt="도태인민공화국 국기"><strong>도태인민공화국 국기</strong><small>남색 · 백색 · 황금색 팔각성</small></div>
+   <div class="national-copy"><h3>도태인민공화국</h3><p>도태인민공화국은 도태주의를 국가의 근본 이념으로 삼으며, 인간의 가치가 연애의 성패로 결정되지 아니한다는 철학적 원칙을 지향한다. 도태어를 공식 국어로 사용하며, 국가의 모든 제도와 공공 활동은 도태인민의 존엄과 상호 존중을 바탕으로 한다.</p>
+    <div class="mottos"><div class="motto">“연애는 사치요, 도태는 국시다.”</div><div class="motto">“인간의 가치는 연애의 성패로 결정되지 아니한다.”</div><div class="motto">“우리는 스스로의 역사를 선택하였노라.”</div></div>
+   </div>
+  </div>
+ </section>
 
  <section class="section" id="government">
-  <div class="section-head"><h2>국가기관 및 정부조직</h2><p>각 기관을 선택하면 권한과 책무를 확인할 수 있습니다.</p></div>
-  <div class="agency-wrap">
-   <div class="agency-intro"><div class="big-seal">淘</div><h3>도태인민공화국<br>정부기관 국장</h3><p>EMBLEMS OF STATE INSTITUTIONS</p></div>
-   <div class="agency-grid">
-    <button class="agency-card" data-agency="president"><img src="assets/agency-1.png" alt=""><strong>대통령실</strong><small>국가원수 보좌</small></button>
-    <button class="agency-card" data-agency="cabinet"><img src="assets/agency-2.png" alt=""><strong>국무원</strong><small>행정부 최고 의결기관</small></button>
-    <button class="agency-card" data-agency="assembly"><img src="assets/agency-3.png" alt=""><strong>도태최고평의회</strong><small>입법기관</small></button>
-    <button class="agency-card" data-agency="inspector"><img src="assets/agency-4.png" alt=""><strong>국가도태감찰원</strong><small>국가기관 감찰</small></button>
-    <button class="agency-card" data-agency="court"><img src="assets/agency-5.png" alt=""><strong>도태대법원</strong><small>사법 최고기관</small></button>
-    <button class="agency-card" data-agency="bank"><img src="assets/agency-6.png" alt=""><strong>도태중앙은행</strong><small>통화·금융정책</small></button>
-    <button class="agency-card" data-agency="statistics"><img src="assets/agency-7.png" alt=""><strong>국가통계청</strong><small>국가 통계 조사</small></button>
-   </div>
+  <div class="section-title"><h2>국가기관 및 정부조직</h2><p>각 기관을 선택하면 권한과 직무가 표시됩니다.</p></div>
+  <div class="org-intro">
+   <img src="assets/government-emblems-source.jpg" alt="사용자가 제공한 도태인민공화국 정부 부처 국장 원본 이미지">
+   <div><h3>도태인민공화국 정부 부처 국장</h3><p>아래 기관별 문양은 제공된 정부 조직 이미지에서 직접 분리한 것입니다. 각 기관을 누르면 해당 기관의 법적 지위와 주요 권한을 확인할 수 있습니다. 원본 조직도 이미지도 함께 수록하였습니다.</p><p style="margin-top:10px"><b>국가기관 구성:</b> 대통령실 · 국무원 · 도태최고평의회 · 국가도태감찰원 · 도태대법원 · 도태중앙은행 · 국가통계청</p></div>
   </div>
+  <div class="cards" id="mainAgencies"></div>
+  <div class="section-title" style="margin-top:22px"><h2>중앙행정 부처</h2><p>중앙행정기관 및 분야별 담당 부처</p></div>
+  <div class="other-agencies" id="otherAgencies"></div>
  </section>
 
- <section class="section content-grid" id="about">
-  <div class="info-panel panel">
-   <h3>국가언어 규범 · 도태어</h3>
-   <p>도태인민공화국의 공식 국어는 도태어(淘汰語)로 한다. 도태어는 현대 한국어를 기초로 하며, 국가의 역사와 문화, 철학 및 정체성을 표현하는 표준 언어이다.</p>
-   <div class="info-links"><a href="#policy">국가 기본이념</a><a href="#culture">도태성경</a><a href="#statistics">도태백서</a></div>
+ <section class="section" id="anthem">
+  <div class="section-title"><h2>국가 및 국가 의례</h2><p>NATIONAL ANTHEM</p></div>
+  <div class="audio-bar">
+   <button class="audio-button" id="playAnthem">▶ 국가 재생</button>
+   <div class="audio-meta"><b>도태인민공화국 국가 — 도태의 땅 (리믹스)</b><small>사용자가 제공한 원본 WAV 음원을 기반으로 한 재생 파일</small></div>
+   <span class="audio-status" id="audioStatus">재생 대기 중</span>
   </div>
-  <div class="audio-panel" id="anthem">
-   <div class="audio-icon">♫</div><div><strong>도태인민공화국 국가</strong><small>국가 음원 · 업로드된 WAV 파일</small></div>
-   <button id="anthemButton">▶ 국가 재생</button>
-   <audio id="anthemAudio" preload="metadata" src="assets/national-anthem.wav"></audio>
-  </div>
+  <audio id="anthemAudio" preload="metadata">
+   <source src="assets/national-anthem.mp3" type="audio/mpeg">
+   <source src="assets/national-anthem-original.wav" type="audio/wav">
+   브라우저가 오디오 재생을 지원하지 않습니다.
+  </audio>
  </section>
- <section class="section content-grid" id="policy">
-  <div class="info-panel panel"><h3>국가 기본이념</h3><p>인간의 가치는 연애의 성패로 결정되지 아니한다. 국가는 도태인민의 존엄과 독신적 권익을 보장하며, 상호 존중에 기초한 사회질서를 유지한다.</p></div>
-  <div class="info-panel panel" id="economy"><h3>도태경제</h3><p>도태경제는 도태인민의 생활 안정과 자립 기반의 확립을 목적으로 하는 국가 경제 체계이다.</p></div>
-  <div class="info-panel panel" id="welfare"><h3>사회복지</h3><p>국가는 모든 도태인민에게 공정한 복지 접근과 사회적 보호를 제공한다.</p></div>
-  <div class="info-panel panel" id="culture"><h3>문화·관광</h3><p>독신절, 도태문화제 및 국가 의례를 통하여 도태인민의 역사와 공동체 문화를 계승한다.</p></div>
- </section>
+ <section class="section" id="policy"><div class="section-title"><h2>정책정보</h2><p>POLICY & PUBLIC DOCUMENTS</p></div><div class="panel" style="padding:17px;line-height:1.8;font-size:14px">도태주의 기본정책 · 국가언어 규범 · 도태인민 권익보장 지침 · 국가기념일 운영 규정</div></section>
+ <section class="section" id="economy"><div class="section-title"><h2>경제·산업</h2><p>DOTTAE ECONOMY</p></div><div class="panel" style="padding:17px;line-height:1.8;font-size:14px">도태경제는 자립과 상호부조를 원칙으로 하며, 도태인민의 생활 안정과 공공 자원의 합리적 배분을 목표로 한다.</div></section>
+ <section class="section" id="welfare"><div class="section-title"><h2>사회복지</h2><p>PUBLIC WELFARE</p></div><div class="panel" style="padding:17px;line-height:1.8;font-size:14px">독신적 권익 보장 · 심리적 상호부조 · 청년 도태인민 지원 · 공동체 생활 지원</div></section>
+ <section class="section" id="culture"><div class="section-title"><h2>문화·관광</h2><p>CULTURE & TOURISM</p></div><div class="panel" style="padding:17px;line-height:1.8;font-size:14px">도태문화제 · 독신절 기념행사 · 도태역사기념관 · 국가 상징 및 의례 안내</div></section>
 </main>
-<footer>
- <img src="assets/national-flag.jpg" alt="도태인민공화국 국기">
- 도태인민공화국 국가포털 · 淘汰人民共和國國家門戶<br>
- 우리는 세상에서 선택받지 못하였으나, 스스로의 역사를 선택하였노라.<br>
- 도태는 영원하리라. 아멘.
-</footer>
+<footer><div class="footer-inner"><div><strong>도태인민공화국　淘汰人民共和國</strong><p>도태는 영원하리라. 아멘.<br>본 사이트는 도태인민공화국의 가상 국가 포털입니다.</p></div><div style="font-size:11px;color:#c5c0d7">국가언어: 도태어　|　국가 이념: 도태주의</div></div></footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-box"><div class="modal-top"><h2 id="modalTitle">기관 정보</h2><button class="modal-close" id="closeModal" aria-label="닫기">×</button></div><div class="modal-kicker">STATE INSTITUTION · 국가기관</div><p id="modalText"></p></div>
+<div class="modal" id="agencyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box"><div class="modal-head"><img id="modalImg" src="" alt=""><div><h3 id="modalTitle"></h3><small id="modalSub"></small></div><button class="close" id="closeModal" aria-label="닫기">×</button></div><div class="modal-body"><p id="modalDesc"></p><div class="authority" id="modalAuthority"></div></div><div class="modal-foot"><button id="closeModal2">닫기</button></div></div>
 </div>
 <script>
-const agencyInfo={
- president:["대통령실","국가원수를 보좌하고 국가 주요 정책의 조정 및 국정 전반을 총괄한다."],
- cabinet:["국무원","행정부의 최고 의결기관으로서 국가 행정의 기본 방침을 심의·의결하고 각 행정기관의 업무를 조정한다."],
- assembly:["도태최고평의회","국가의 입법기관으로서 법률을 제정·개정하고 국가 예산 및 주요 국정 사안을 심의한다."],
- inspector:["국가도태감찰원","국가기관과 공직자의 직무 수행을 감찰하고 권한 남용 및 부패를 조사한다."],
- court:["도태대법원","국가의 최고 사법기관으로서 법률 해석의 통일을 도모하고 최종심을 담당한다."],
- bank:["도태중앙은행","국가 통화정책과 금융정책을 수립·집행하고 통화의 안정 및 금융 질서를 유지한다."],
- statistics:["국가통계청","인구·경제·사회 및 도태지수에 관한 국가 통계를 조사·작성·공표한다."]
-};
-const modal=document.getElementById("modal");
-function showModal(title,text){document.getElementById("modalTitle").textContent=title;document.getElementById("modalText").textContent=text;modal.classList.add("open")}
-document.querySelectorAll("[data-agency]").forEach(btn=>btn.addEventListener("click",()=>{const d=agencyInfo[btn.dataset.agency];showModal(d[0],d[1])}));
-document.querySelectorAll("[data-info]").forEach(btn=>btn.addEventListener("click",()=>showModal(btn.dataset.info,btn.dataset.info+" 서비스는 국가포털의 시범 운영 항목입니다. 관련 신청 및 안내는 도태인민공화국 행정기관을 통하여 확인할 수 있습니다.")));
-document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("open"));
-modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open")});
-
-const slides=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll("#slideDots button")];
-let current=0,carouselTimer;
-function setSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
-function restartTimer(){clearInterval(carouselTimer);carouselTimer=setInterval(()=>setSlide(current+1),6500)}
-document.getElementById("prevSlide").addEventListener("click",()=>{setSlide(current-1);restartTimer()});
-document.getElementById("nextSlide").addEventListener("click",()=>{setSlide(current+1);restartTimer()});
-dots.forEach((d,i)=>d.addEventListener("click",()=>{setSlide(i);restartTimer()}));
-restartTimer();
-
-const audio=document.getElementById("anthemAudio"),audioButton=document.getElementById("anthemButton");
-audioButton.addEventListener("click",async()=>{
- if(audio.paused){try{await audio.play();audioButton.textContent="Ⅱ 국가 일시정지"}catch(e){showModal("음원 재생 오류","assets/national-anthem.wav 파일이 저장소에 있는지 확인하십시오.")}}
- else{audio.pause();audioButton.textContent="▶ 국가 재생"}
-});
-audio.addEventListener("ended",()=>audioButton.textContent="▶ 국가 재생");
-audio.addEventListener("pause",()=>{if(audio.currentTime>0 && !audio.ended)audioButton.textContent="▶ 국가 재생"});
-audio.addEventListener("play",()=>audioButton.textContent="Ⅱ 국가 일시정지");
-
-document.getElementById("searchForm").addEventListener("submit",e=>{
- e.preventDefault();const q=document.getElementById("searchInput").value.trim().toLowerCase();
- if(!q)return;
- const targets=[...document.querySelectorAll("main h1,main h2,main h3,main li,main p,main .agency-card")];
- const found=targets.find(el=>el.textContent.toLowerCase().includes(q));
- if(found){found.scrollIntoView({behavior:"smooth",block:"center"});found.style.outline="2px solid #d2a92d";setTimeout(()=>found.style.outline="",1800)}
- else showModal("검색 결과","입력하신 검색어와 일치하는 항목을 찾지 못하였습니다.")
-});
+const mainAgencies=[
+ {name:'대통령실',sub:'국가원수 보좌기관',img:'assets/emblem-r1-c1.jpg',desc:'대통령실은 국가원수의 직무를 보좌하고 국가 주요 정책의 조정 및 국정 운영 전반을 총괄 지원하는 기관이다.',auth:'기관 권한: 국가원수 보좌 및 국정 총괄. 국가 주요 정책의 조정, 정부 부처 간 업무 협의, 국가안보 및 대외 현안의 보고를 담당한다.'},
+ {name:'국무원',sub:'행정부 최고 의결기관',img:'assets/emblem-r1-c2.jpg',desc:'국무원은 행정부의 최고 의결기관으로서 국가 행정에 관한 주요 사항을 심의하고 결정한다.',auth:'기관 권한: 행정부 최고 의결기관. 국가 행정 기본계획, 부처 간 정책 조정, 주요 행정명령 및 국가사업을 심의·의결한다.'},
+ {name:'도태최고평의회',sub:'입법기관',img:'assets/emblem-r1-c3.jpg',desc:'도태최고평의회는 국가의 입법권을 행사하며 법률의 제정·개정 및 국가 주요 의제에 관한 심의 기능을 수행한다.',auth:'기관 권한: 입법기관. 법률의 제정 및 개정, 국가 예산 심의, 국정 감사 및 주요 국가 의제에 대한 의결을 담당한다.'},
+ {name:'국가도태감찰원',sub:'국가기관 감찰기관',img:'assets/emblem-r1-c4.jpg',desc:'국가도태감찰원은 국가기관 및 공직 수행 과정의 적법성과 공정성을 감찰하는 독립 기관이다.',auth:'기관 권한: 국가기관 감찰. 공직자의 직무 감찰, 행정 운영의 투명성 점검, 부패 및 권한 남용 조사와 시정 요구를 수행한다.'},
+ {name:'도태대법원',sub:'사법 최고기관',img:'assets/emblem-r1-c5.jpg',desc:'도태대법원은 국가 사법부의 최고기관으로서 법률 해석의 통일성과 재판의 독립을 보장한다.',auth:'기관 권한: 사법 최고기관. 상고심 재판, 법률 해석의 통일, 하급 법원의 사법 행정 감독 및 헌정 질서에 관한 사법적 판단을 담당한다.'},
+ {name:'도태중앙은행',sub:'통화·금융정책 기관',img:'assets/emblem-r1-c6.jpg',desc:'도태중앙은행은 국가 통화의 발행과 가치 안정, 금융 시스템의 건전성을 관리하는 기관이다.',auth:'기관 권한: 통화 및 금융정책. 통화 발행, 기준금리 및 유동성 관리, 지급결제 제도 운영, 금융 안정 정책을 담당한다.'},
+ {name:'국가통계청',sub:'국가 통계 전담기관',img:'assets/emblem-r1-c7.jpg',desc:'국가통계청은 인구·경제·사회 및 국가 고유 지표에 관한 통계를 작성하고 공표한다.',auth:'기관 권한: 인구·경제·도태지수 조사. 국가통계의 작성·관리·공표, 인구 및 경제 조사, 도태지수 산출과 통계 자료의 보급을 담당한다.'}
+];
+const other=[
+ ['외교부','외교 및 국제관계', 'assets/emblem-r2-c1.jpg'],['국방부','국방·국가안보', 'assets/emblem-r2-c2.jpg'],['행정안전부','행정·재난안전', 'assets/emblem-r2-c3.jpg'],['기획재정부','재정·예산·경제기획', 'assets/emblem-r2-c4.jpg'],['교육부','교육 및 학술정책', 'assets/emblem-r2-c5.jpg'],['과학기술정보통신부','과학·기술·정보통신', 'assets/emblem-r2-c6.jpg'],['문화체육관광부','문화·체육·관광', 'assets/emblem-r2-c7.jpg'],
+ ['보건복지부','보건·복지·사회보장', 'assets/emblem-r3-c1.jpg'],['산업통상자원부','산업·통상·에너지', 'assets/emblem-r3-c2.jpg'],['농림축산식품부','농업·축산·식품', 'assets/emblem-r3-c3.jpg'],['환경부','환경·생태 보전', 'assets/emblem-r3-c4.jpg'],['국토교통부','국토·교통·주거', 'assets/emblem-r3-c5.jpg'],['해양수산부','해양·수산 정책', 'assets/emblem-r3-c6.jpg'],['여성가족부','가족·성평등 정책', 'assets/emblem-r3-c7.jpg']
+];
+const mainRoot=document.getElementById('mainAgencies');
+mainAgencies.forEach((a,i)=>{const b=document.createElement('button');b.className='agency';b.type='button';b.innerHTML=`<img src="${a.img}" alt=""><b>${a.name}</b><small>${a.sub}</small>`;b.addEventListener('click',()=>openAgency(a));mainRoot.appendChild(b)});
+const otherRoot=document.getElementById('otherAgencies');
+other.forEach((a,i)=>{const b=document.createElement('button');b.className='agency';b.type='button';b.innerHTML=`<img src="${a[2]}" alt=""><b>${a[0]}</b><small>${a[1]}</small>`;b.addEventListener('click',()=>openAgency({name:a[0],sub:'중앙행정 부처',img:a[2],desc:a[0]+'는 '+a[1]+'에 관한 국가 정책을 수립하고 집행하는 중앙행정기관이다.',auth:'기관 권한: '+a[1]+'에 관한 정책 수립·집행, 소관 법령 및 행정 업무의 관리, 관련 공공기관과의 업무 조정을 담당한다.'}));otherRoot.appendChild(b)});
+function openAgency(a){document.getElementById('modalImg').src=a.img;document.getElementById('modalTitle').textContent=a.name;document.getElementById('modalSub').textContent=a.sub;document.getElementById('modalDesc').textContent=a.desc;document.getElementById('modalAuthority').textContent=a.auth;document.getElementById('agencyModal').classList.add('show')}
+function closeModal(){document.getElementById('agencyModal').classList.remove('show')}
+document.getElementById('closeModal').onclick=closeModal;document.getElementById('closeModal2').onclick=closeModal;document.getElementById('agencyModal').addEventListener('click',e=>{if(e.target.id==='agencyModal')closeModal()});
+let slideIndex=0;const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots button')];let timer;
+function showSlide(n){slideIndex=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===slideIndex));dots.forEach((d,i)=>d.classList.toggle('on',i===slideIndex))}
+function startSlides(){clearInterval(timer);timer=setInterval(()=>showSlide(slideIndex+1),6500)}
+document.getElementById('prevSlide').onclick=()=>{showSlide(slideIndex-1);startSlides()};document.getElementById('nextSlide').onclick=()=>{showSlide(slideIndex+1);startSlides()};dots.forEach((d,i)=>d.onclick=()=>{showSlide(i);startSlides()});startSlides();
+const audio=document.getElementById('anthemAudio'),playBtn=document.getElementById('playAnthem'),status=document.getElementById('audioStatus');
+playBtn.addEventListener('click',async()=>{try{if(audio.paused){await audio.play();playBtn.textContent='Ⅱ 국가 일시정지';status.textContent='국가 재생 중'}else{audio.pause();playBtn.textContent='▶ 국가 재생';status.textContent='일시정지됨'}}catch(err){status.textContent='재생 오류: 파일 경로와 업로드 여부를 확인하십시오';console.error(err)}});
+audio.addEventListener('ended',()=>{playBtn.textContent='▶ 국가 재생';status.textContent='재생 완료'});audio.addEventListener('error',()=>{status.textContent='음원 파일을 찾을 수 없습니다. assets 폴더를 확인하십시오';playBtn.textContent='▶ 국가 재생'});
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim().toLowerCase();if(!q)return;const all=[...document.querySelectorAll('main h1,main h2,main h3,main .agency b,main .news-item b')];const hit=all.find(el=>el.textContent.toLowerCase().includes(q));if(hit){hit.scrollIntoView({behavior:'smooth',block:'center'});hit.style.background='#ffe89a';setTimeout(()=>hit.style.background='',1600)}else alert('검색 결과가 없습니다.')});
 </script>
-</body>
-</html>
+</body></html>
